@@ -19,7 +19,7 @@ public class ConsoleApi {
         return reader.readLine();
     }
     public void run() throws IOException {
-        System.out.println("Todo app. Type 'exit' to quit.");
+        System.out.println("Todo app. Type 'exit' to quit and ctrl + D exit.");
         while (true) {
             String input = nextCommand();
             if(input == null) {
