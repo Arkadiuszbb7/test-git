@@ -2,10 +2,9 @@ package api;
 
 import domain.TaskManager;
 import domain.Task;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
+import domain.TaskNotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 
@@ -27,5 +26,22 @@ public class TaskController {
     public void addTask(@RequestBody String title) {
         manager.addTask(title);
     }
+    @PatchMapping("/tasks/{number}")
+
+    public Task markDone(@PathVariable int number){
+        return manager.markDone(number);
+    }
+    @DeleteMapping("/tasks/{number}")
+    public Task deleteTask(@PathVariable int number)
+    {
+        return manager.deleteTask(number);
+    }
+    @ExceptionHandler(TaskNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNotFound(TaskNotFoundException e){
+        return e.getMessage();
+    }
+
+
 
 }
